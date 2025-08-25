@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home & Decor — Store</title>
+  <meta name="description" content="Home & decor shop — fast, modern and responsive dropshipping template."/>
+  <style>
+    /* same CSS as before */
+    :root{--bg:#0b0e14;--fg:#eef2ff;--muted:#b9c0d9;--card:#111625;--card2:#0f1422;--brand:#7c5cff;--brand2:#4fd1c5;--ok:#22c55e;--bad:#ef4444;--shadow:0 15px 40px rgba(0,0,0,.35)}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.18),transparent),linear-gradient(180deg,#0b0e14,#0a0d18);color:var(--fg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:14px}
+    .container{max-width:1180px;margin:0 auto;padding:0 20px}
+    .header{position:sticky;top:0;z-index:50;background:rgba(10,13,24,.7);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{display:flex;align-items:center;gap:18px;justify-content:space-between;height:68px}
+    .logo{font-weight:800;letter-spacing:.4px}
+    .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.12);padding:8px 12px;border-radius:999px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700;box-shadow:var(--shadow);transition:transform .15s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,.18);box-shadow:none}
+    .hero{padding:90px 0 50px;text-align:center}
+    .hero h1{font-size:clamp(32px,6vw,56px);line-height:1.1;margin:0 0 12px}
+    .hero p{color:var(--muted);max-width:760px;margin:0 auto 20px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+    .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.35);padding:6px 10px;border-radius:999px}
+    .grid{display:grid;gap:18px}
+    .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media (max-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:720px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){.cards{grid-template-columns:1fr}}
+    .section{padding:54px 0}
+    .section h2{font-size:30px;margin:0 0 6px}
+    .sub{color:var(--muted);margin:0 0 16px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+    input,select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--fg);padding:10px 12px;border-radius:10px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px;display:flex;flex-direction:column}
+    .price{font-weight:800}
+    .old{color:var(--muted);text-decoration:line-through;margin-left:6px;font-weight:500}
+    .row{display:flex;gap:10px;align-items:center}
+    .between{display:flex;align-items:center;justify-content:space-between}
+    .usps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    @media(max-width:900px){.usps{grid-template-columns:repeat(2,1fr)}}
+    .usp{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    .testimonial{background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(79,209,197,.22));border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px}
+    .faq details{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
+    .faq details+details{margin-top:10px}
+    .footer{padding:36px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);text-align:center}
+    .drawer{position:fixed;inset:auto 0 0 auto;top:0;width:min(420px,92%);background:var(--card);border-left:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .25s ease;z-index:80;display:flex;flex-direction:column}
+    .drawer.open{transform:translateX(0)}
+    .drawer header, .drawer footer{padding:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .drawer footer{border-top:1px solid rgba(255,255,255,.08);border-bottom:none}
+    .drawer .items{padding:14px;overflow:auto;flex:1;display:grid;gap:12px}
+    .item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px}
+    .qty{display:inline-flex;border:1px solid rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
+    .qty button{background:transparent;color:var(--fg);border:none;padding:6px 10px;cursor:pointer}
+    .chip{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);padding:4px 8px;border-radius:999px}
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:rgba(0,0,0,.75);color:#fff;padding:10px 14px;border-radius:10px;opacity:0;transition:opacity .2s ease;z-index:90}
+    .toast.show{opacity:1}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <div class="logo">Home & Decor</div>
+      <nav class="row">
+        <a href="#products" class="pill">Products</a>
+        <a href="#faq" class="pill">FAQ</a>
+        <a href="#contact" class="pill">Contact</a>
+        <a class="btn" id="openCart">Cart (<span id="cartCount">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="badge">New • 2025 Collection</div>
+    <h1>Stylish decor, delivered to your home ✨</h1>
+    <p>A trendy selection to enhance your interior: mood lamps, smart storage, cozy textiles. Ready-to-use dropshipping store (editable template, cart included).</p>
+    <div class="badges">
+      <span class="badge">✔ Secure payment</span>
+      <span class="badge">🚚 Tracked shipping</span>
+      <span class="badge">💬 Support 24/7</span>
+      <a href="#products" class="btn">Discover products</a>
+    </div>
+  </section>
+
+  <section class="section container" id="products">
+    <div class="toolbar">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <select id="filter">
+          <option value="all">All categories</option>
+          <option value="lum">Lights</option>
+          <option value="orga">Organization</option>
+          <option value="textile">Textiles</option>
+          <option value="cuisine">Kitchen</option>
+        </select>
+        <select id="sort">
+          <option value="featured">Sort: featured</option>
+          <option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option>
+        </select>
+      </div>
+      <div class="row" style="gap:8px">
+        <input id="search" placeholder="Search a product…" />
+        <a class="btn ghost" id="resetBtn">Reset</a>
+      </div>
+    </div>
+    <div class="grid cards" id="grid"></div>
+  </section>
+
+  <section class="section container">
+    <div class="usps">
+      <div class="usp"><strong>Shipped from EU</strong><br/><span class="sub">Options available from EU/UK/US warehouses to reduce delays.</span></div>
+      <div class="usp"><strong>Verified quality</strong><br/><span class="sub">Products tested + detailed sheets with specs and materials.</span></div>
+      <div class="usp"><strong>Easy returns</strong><br/><span class="sub">14 days money-back guarantee.</span></div>
+      <div class="usp"><strong>Support 24/7</strong><br/><span class="sub">Fast replies via email or WhatsApp.</span></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Customer Reviews</h2>
+    <p class="sub">Social proof placeholders (replace with real reviews).</p>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="testimonial">“Fast delivery and amazing lamp for the living room.” — <strong>Alex</strong></div>
+      <div class="testimonial">“Super practical storage basket, I bought 2 more.” — <strong>Sarah</strong></div>
+      <div class="testimonial">“Soft and thick rug, great quality.” — <strong>Mehdi</strong></div>
+    </div>
+  </section>
+
+  <section class="section container faq" id="faq">
+    <h2>FAQ</h2>
+    <details open><summary>What are the delivery times?</summary><p>On average 5–12 business days depending on warehouse. EU shipping available for some products.</p></details>
+    <details><summary>How can I track my order?</summary><p>A tracking link is sent by email once your order ships.</p></details>
+    <details><summary>Which payment methods do you accept?</summary><p>Credit card, Apple Pay, Google Pay via Stripe (integration needed).</p></details>
+  </section>
+
+  <section class="section container" id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Questions or custom order? Write us.</p>
+    <a class="btn" href="mailto:contact@yourstore.com?subject=Question%20-%20Home%20%26%20Decor">Send an email</a>
+  </section>
+
+  <footer class="footer">© <span id="year"></span> Home & Decor — All rights reserved.</footer>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="drawer">
+    <header class="between">
+      <div class="row" style="gap:8px;padding-right:8px">
+        <strong>My cart</strong>
+        <span class="chip" id="cartBadge">0 item</span>
+      </div>
+      <a class="pill" id="closeCart">Close ✕</a>
+    </header>
+    <div class="items" id="cartItems"></div>
+    <footer>
+      <div class="between" style="margin-bottom:10px">
+        <span>Subtotal</span>
+        <strong id="subtotal">€0.00</strong>
+      </div>
+      <div class="row" style="gap:10px">
+        <a class="btn" id="checkoutBtn">Checkout</a>
+        <a class="btn ghost" id="clearBtn">Clear</a>
+      </div>
+      <p class="sub" style="margin-top:10px">Real payment to be connected (Stripe / Shopify Buy Button). The “Checkout” button will send an email summary for now.</p>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast">Added to cart ✅</div>
+
+  <script>
+    const PRODUCTS = [
+      {id:'lamp-moon', name:'3D Moon Lamp', cat:'lum', price:39.90, old:59.90, img:'https://images.unsplash.com/photo-1517976487492-576ea6b2936d?q=80&w=1200&auto=format&fit=crop'},
+      {id:'led-ambient', name:'Ambient LED Strip', cat:'lum', price:24.90, old:34.90, img:'https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop'},
+      {id:'basket-knit', name:'Woven Basket', cat:'orga', price:19.90, old:29.90, img:'https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=1200&auto=format&fit=crop'},
+      {id:'organizer', name:'Drawer Organizer', cat:'orga', price:14.90, old:19.90, img:'https://images.unsplash.com/photo-1582582621956-5f92f23f1c0a?q=80&w=1200&auto=format&fit=crop'},
+      {id:'cozy-throw', name:'Cozy Throw Blanket', cat:'textile', price:34.90, old:49.90, img:'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop'},
+      {id:'pillow-set', name:'Set of 2 Pillows', cat:'textile', price:22.90, old:32.90, img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1200&auto=format&fit=crop'},
+      {id:'wood-board', name:'Wooden Cutting Board', cat:'cuisine', price:17.90, old:24.90, img:'https://images.unsplash.com/photo-1546549039-1547e3d1f869?q=80&w=1200&auto=format&fit=crop'},
+      {id:'spice-rack', name:'Spice Rack', cat:'cuisine', price:27.90, old:39.90, img:'https://images.unsplash.com/photo-1514515926787-4bbf64a00d66?q=80&w=1200&auto=format&fit=crop'}
+    ];
+
+    const EUR = n=> n.toLocaleString('en-EN',{style:'currency',currency:'EUR'});
+    const grid = document.getElementById('grid');
+    const filter = document.getElementById('filter');
+    const sort = document.getElementById('sort');
+    const search = document.getElementById('search');
+    const resetBtn = document.getElementById('resetBtn');
+    const cartCount = document.getElementById('cartCount');
+
+    function render(){
+      let list = PRODUCTS.slice();
+      const q = search.value.trim().toLowerCase();
+      if(filter.value !== 'all') list = list.filter(p=> p.cat===filter.value);
+      if(q) list = list.filter(p=> p.name.toLowerCase().includes(q
